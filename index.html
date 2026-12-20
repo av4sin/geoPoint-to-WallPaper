@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1117">
+    <meta name="description" content="Generador de fondos de pantalla topográficos a partir de coordenadas UTM.">
+    <title>Generador topográfico | av4sin</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="brand" href="https://av4sin.github.io/" aria-label="av4sin, página principal">
+          <span aria-hidden="true">&gt;_</span> av4sin
+        </a>
+        <div class="nav-links">
+          <a href="https://av4sin.github.io/">Inicio</a>
+          <a href="https://av4sin.github.io/blog/">Blog</a>
+          <a href="./" aria-current="page">Generador</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="page-hero">
+      <h1>Generador de fondos topográficos</h1>
+      <p>geoPoint-to-WallPaper</p>
+    </section>
+
+    <main>
+      <section class="preset-section" aria-labelledby="presets-title">
+        <h2 id="presets-title">Presets</h2>
+        <div class="preset-list" role="group" aria-label="Presets de colores y resolución">
+          <button class="preset-card" type="button" data-preset="dracula" aria-pressed="true">
+            <svg viewBox="0 0 160 84" aria-hidden="true">
+              <rect width="160" height="84" fill="#313543"/>
+              <path d="M-8 20c22-17 42-11 56 2s26 12 40-2 37-19 53-2 18 21 29 22M-9 29c23-16 42-10 56 3s28 12 42-2 35-18 50-2 19 21 30 22M-8 39c23-15 43-9 57 4s29 12 43-2 33-17 48-2 19 21 30 22M-9 50c23-14 43-8 57 5s30 11 44-2 32-16 47-2 20 21 31 22" fill="none" stroke="#7d8499" stroke-width="1.5"/>
+              <path d="M0 21h160M0 63h160M40 0v84M80 0v84M120 0v84" stroke="#bcc2d4" stroke-opacity=".42" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+            <span class="preset-label"><strong>Dracula</strong><small>4K · 3840 × 2160</small></span>
+          </button>
+          <button class="preset-card" type="button" data-preset="daylight" aria-pressed="false">
+            <svg viewBox="0 0 160 84" aria-hidden="true">
+              <rect width="160" height="84" fill="#e9edf0"/>
+              <path d="M-8 20c22-17 42-11 56 2s26 12 40-2 37-19 53-2 18 21 29 22M-9 29c23-16 42-10 56 3s28 12 42-2 35-18 50-2 19 21 30 22M-8 39c23-15 43-9 57 4s29 12 43-2 33-17 48-2 19 21 30 22M-9 50c23-14 43-8 57 5s30 11 44-2 32-16 47-2 20 21 31 22" fill="none" stroke="#637889" stroke-width="1.5"/>
+              <path d="M0 21h160M0 63h160M40 0v84M80 0v84M120 0v84" stroke="#344b60" stroke-opacity=".35" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+            <span class="preset-label"><strong>Claro</strong><small>Full HD · 1920 × 1080</small></span>
+          </button>
+          <button class="preset-card" type="button" data-preset="forest" aria-pressed="false">
+            <svg viewBox="0 0 160 84" aria-hidden="true">
+              <rect width="160" height="84" fill="#182720"/>
+              <path d="M-8 20c22-17 42-11 56 2s26 12 40-2 37-19 53-2 18 21 29 22M-9 29c23-16 42-10 56 3s28 12 42-2 35-18 50-2 19 21 30 22M-8 39c23-15 43-9 57 4s29 12 43-2 33-17 48-2 19 21 30 22M-9 50c23-14 43-8 57 5s30 11 44-2 32-16 47-2 20 21 31 22" fill="none" stroke="#789b83" stroke-width="1.5"/>
+              <path d="M0 21h160M0 63h160M40 0v84M80 0v84M120 0v84" stroke="#b8d3bd" stroke-opacity=".38" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+            <span class="preset-label"><strong>Forestal</strong><small>4K · 3840 × 2160</small></span>
+          </button>
+          <button class="preset-card" type="button" data-preset="mono" aria-pressed="false">
+            <svg viewBox="0 0 160 84" aria-hidden="true">
+              <rect width="160" height="84" fill="#16191d"/>
+              <path d="M-8 20c22-17 42-11 56 2s26 12 40-2 37-19 53-2 18 21 29 22M-9 29c23-16 42-10 56 3s28 12 42-2 35-18 50-2 19 21 30 22M-8 39c23-15 43-9 57 4s29 12 43-2 33-17 48-2 19 21 30 22M-9 50c23-14 43-8 57 5s30 11 44-2 32-16 47-2 20 21 31 22" fill="none" stroke="#838b93" stroke-width="1.5"/>
+              <path d="M0 21h160M0 63h160M40 0v84M80 0v84M120 0v84" stroke="#bec4c9" stroke-opacity=".3" stroke-width="1" stroke-dasharray="3 4"/>
+            </svg>
+            <span class="preset-label"><strong>Monocromo</strong><small>Full HD · 1920 × 1080</small></span>
+          </button>
+        </div>
+      </section>
+
+      <section class="map-panel" aria-labelledby="map-title">
+        <div class="map-heading">
+          <div>
+            <h2 id="map-title">Seleccionar ubicación</h2>
+            <p>Haz clic en el mapa para colocar el centro del fondo o introduce las coordenadas UTM manualmente.</p>
+          </div>
+        </div>
+        <div id="map" aria-label="Mapa interactivo. Haz clic para seleccionar una ubicación."></div>
+        <p id="map-status" class="map-status" role="status" aria-live="polite">Ningún punto seleccionado.</p>
+        <p id="map-load-error" class="map-error" role="alert" hidden>No se pudo cargar el mapa. Puedes introducir las coordenadas UTM manualmente.</p>
+      </section>
+
+      <div class="workspace">
+        <section class="panel controls-panel" aria-labelledby="form-title">
+          <h2 id="form-title">Parámetros de generación</h2>
+          <form id="generator-form">
+            <fieldset>
+              <legend>Coordenadas UTM</legend>
+              <div class="coordinate-grid">
+                <label class="field">
+                  <span>Este (X)</span>
+                  <span class="input-wrap"><input name="easting" type="number" min="50000" max="950000" step="any" placeholder="Haz clic en el mapa" required><span class="unit">m</span></span>
+                </label>
+                <label class="field">
+                  <span>Norte (Y)</span>
+                  <span class="input-wrap"><input name="northing" type="number" min="0" max="10000000" step="any" placeholder="Haz clic en el mapa" required><span class="unit">m</span></span>
+                </label>
+              </div>
+              <div class="coordinate-grid secondary-fields">
+                <label class="field">
+                  <span>Huso</span>
+                  <select name="zone" aria-label="Huso UTM">
+                    <option value="30" selected>30</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Hemisferio</span>
+                  <select name="hemisphere">
+                    <option value="N" selected>Norte</option>
+                    <option value="S">Sur</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Datum</span>
+                  <select name="datum">
+                    <option value="WGS84" selected>WGS84</option>
+                    <option value="ETRS89">ETRS89</option>
+                  </select>
+                </label>
+              </div>
+              <p class="field-hint">ETRS89: husos 28–38 norte.</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>Terreno</legend>
+              <div class="coordinate-grid">
+                <label class="field">
+                  <span>Ancho del terreno</span>
+                  <span class="input-wrap"><input name="widthKm" type="number" min="1" max="100" step="0.5" value="14" required><span class="unit">km</span></span>
+                </label>
+                <label class="field">
+                  <span>Resolución</span>
+                  <select name="resolution">
+                    <option value="1920">Full HD · 1920 × 1080</option>
+                    <option value="3840" selected>4K · 3840 × 2160</option>
+                  </select>
+                </label>
+              </div>
+              <div class="coordinate-grid option-fields">
+                <label class="field">
+                  <span>Número de curvas</span>
+                  <span class="input-wrap"><input name="levels" type="number" min="5" max="100" step="1" value="28" required><span class="unit">niveles</span></span>
+                </label>
+                <label class="field">
+                  <span>Suavizado</span>
+                  <span class="input-wrap"><input name="smooth" type="number" min="0" max="8" step="0.5" value="2.5" required><span class="unit">px</span></span>
+                </label>
+              </div>
+              <label class="field interval-field">
+                <span>Equidistancia <small>(opcional)</small></span>
+                <span class="input-wrap"><input name="interval" type="number" min="0.1" max="1000" step="any" placeholder="Automática"><span class="unit">m</span></span>
+              </label>
+            </fieldset>
+
+            <fieldset>
+              <legend>Colores</legend>
+              <label class="check-field">
+                <input name="drawContours" type="checkbox" checked>
+                <span>Dibujar curvas de nivel</span>
+              </label>
+              <div class="options-grid" id="contour-options">
+                <label class="field color-field">
+                  <span>Curvas secundarias</span>
+                  <input name="minorColor" type="color" value="#5f6475">
+                </label>
+                <label class="field color-field">
+                  <span>Grosor secundarias</span>
+                  <span class="input-wrap"><input name="minorWidth" type="number" min="0.2" max="10" step="0.1" value="1.6" required><span class="unit">px</span></span>
+                </label>
+                <label class="field color-field">
+                  <span>Curvas maestras</span>
+                  <input name="majorColor" type="color" value="#8c92a6">
+                </label>
+                <label class="field color-field">
+                  <span>Grosor maestras</span>
+                  <span class="input-wrap"><input name="majorWidth" type="number" min="0.2" max="10" step="0.1" value="2.25" required><span class="unit">px</span></span>
+                </label>
+              </div>
+              <div class="background-options">
+                <label class="field color-field">
+                  <span>Color de fondo</span>
+                  <input name="backgroundColor" type="color" value="#313543">
+                </label>
+                <label class="check-field transparent-field">
+                  <input name="transparentBackground" type="checkbox">
+                  <span>Fondo transparente (PNG)</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Rejilla</legend>
+              <label class="check-field">
+                <input name="drawGrid" type="checkbox" checked>
+                <span>Incluir rejilla</span>
+              </label>
+              <div class="options-grid grid-options" id="grid-options">
+                <label class="field color-field">
+                  <span>Color</span>
+                  <input name="gridColor" type="color" value="#bcc2d4">
+                </label>
+                <label class="field">
+                  <span>Separación</span>
+                  <span class="input-wrap"><input name="gridPx" type="number" min="32" max="1200" step="1" value="288" required><span class="unit">px</span></span>
+                </label>
+                <label class="field">
+                  <span>Grosor</span>
+                  <span class="input-wrap"><input name="gridWidth" type="number" min="0.5" max="20" step="0.5" value="3" required><span class="unit">px</span></span>
+                </label>
+                <label class="field range-field">
+                  <span>Opacidad <output id="grid-opacity-value">36 %</output></span>
+                  <input name="gridOpacity" type="range" min="0" max="100" step="1" value="36">
+                </label>
+              </div>
+            </fieldset>
+
+            <button class="generate-button" id="generate-button" type="submit">
+              <span class="button-label">Generar fondo</span>
+            </button>
+            <p class="privacy-note">La imagen se procesa en el navegador. Se necesita conexión para descargar los datos de elevación.</p>
+          </form>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="preview-heading">
+            <h2 id="preview-title">Vista previa</h2>
+            <span class="resolution-badge" id="resolution-badge">3840 × 2160</span>
+          </div>
+          <div class="preview-frame" id="preview-frame">
+            <div class="preview-placeholder" id="placeholder">
+              <p>Genera el fondo para ver la imagen.</p>
+            </div>
+            <img id="preview-image" alt="Vista previa del fondo topográfico generado" hidden>
+            <div class="loading-overlay" id="loading-overlay" hidden>
+              <span class="spinner" aria-hidden="true"></span>
+              <strong id="progress-title">Preparando el terreno…</strong>
+              <span id="progress-detail">Esto puede tardar un momento.</span>
+            </div>
+          </div>
+          <div class="result-footer">
+            <p id="result-summary"></p>
+            <a class="download-button" id="download-button" href="#" download hidden>Descargar JPG</a>
+          </div>
+          <p class="error-message" id="error-message" role="alert" hidden></p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <span>av4sin · geoPoint-to-WallPaper</span>
+      <a href="https://github.com/av4sin/geoPoint-to-WallPaper">Código fuente en GitHub</a>
+    </footer>
+  </body>
+</html>

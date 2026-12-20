@@ -14,6 +14,12 @@ Inspired by the color palette, dual-contrast contour lines, and dashed `+` grid 
 - **Symmetric square grid:** Renders dashed grid lines with `+` intersections using equal horizontal and vertical pixel spacing, aligned so an intersection sits directly on the central point.
 - **Flexible output path:** Accepts either a target file path or a destination directory.
 
+## Web app (GitHub Pages)
+
+The repository also includes a static web interface. It runs the terrain sampling and image generation in the visitor's browser, so visitors do not need to install Python or download an application. The browser fetches public AWS Terrain Tiles directly; coordinates and the generated image are not sent to this project's server. An internet connection is required.
+
+The browser version exports 1920×1080 or 3840×2160 images, with palette and grid presets. It supports configurable background and contour colors, contour widths, and grid visibility, color, spacing, width, and opacity. Opaque backgrounds are saved as JPEG; transparent backgrounds are saved as PNG. An interactive OpenStreetMap map can set the center point and convert it to UTM coordinates; map tiles are credited on the page. The command-line version below remains available for local GeoTIFF files and reference-image styling.
+
 ## Requirements & Installation
 
 Requires **Python 3.10+**.
